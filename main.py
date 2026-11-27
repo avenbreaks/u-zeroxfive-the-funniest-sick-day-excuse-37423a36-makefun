@@ -15,6 +15,7 @@ EXCUSE = (
 )
 
 MAX_CHARS = 200
+ENTRY_PATH = "/output/entry.txt"
 
 
 def validate(text: str) -> str:
@@ -33,10 +34,10 @@ def validate(text: str) -> str:
 
 def main() -> None:
     text = validate(EXCUSE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    os.makedirs(os.path.dirname(ENTRY_PATH), exist_ok=True)
+    with open(ENTRY_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(text)
-    print(text)
+    print(f"{text} ({len(text)} chars)")
 
 
 if __name__ == "__main__":
